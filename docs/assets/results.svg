@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="230" viewBox="0 0 1200 230" role="img" aria-label="Transmission loss of 12 mm plywood: 35.6 dB at 1 kHz, 41.2 dB at 2 kHz, 49.1 dB at 5 kHz; within 1 dB of the mass law.">
+  <defs>
+    <filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="38"/></filter>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1F4D3A" flood-opacity=".12"/></filter>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".75"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".4"/></linearGradient>
+    <clipPath id="c"><rect width="1200" height="230" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="1200" height="230" fill="#EFEBDF"/>
+    <circle cx="300" cy="0" r="140" fill="#8FBFA5" opacity=".55" filter="url(#b)"/>
+    <circle cx="1000" cy="230" r="150" fill="#E6C98F" opacity=".6" filter="url(#b)"/>
+    <g font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+      <g filter="url(#s)">
+        <rect x="30" y="30" width="264" height="170" rx="22" fill="url(#g)" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="1.5"/>
+        <rect x="318" y="30" width="264" height="170" rx="22" fill="url(#g)" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="1.5"/>
+        <rect x="606" y="30" width="264" height="170" rx="22" fill="url(#g)" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="1.5"/>
+        <rect x="894" y="30" width="276" height="170" rx="22" fill="#1F4D3A" fill-opacity=".9" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="1.5"/>
+      </g>
+      <text x="58" y="70" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="14" letter-spacing="2" fill="#1F4D3A">TL AT 1 kHz</text>
+      <text x="56" y="138" font-family="Newsreader, Georgia, serif" font-size="58" fill="#16150F">35.6<tspan font-size="26" fill="#3A372E"> dB</tspan></text>
+      <text x="58" y="176" font-size="16" fill="#3A372E">mass law 34.7 dB</text>
+      <text x="346" y="70" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="14" letter-spacing="2" fill="#1F4D3A">TL AT 2 kHz</text>
+      <text x="344" y="138" font-family="Newsreader, Georgia, serif" font-size="58" fill="#16150F">41.2<tspan font-size="26" fill="#3A372E"> dB</tspan></text>
+      <text x="346" y="176" font-size="16" fill="#3A372E">mass law 40.7 dB</text>
+      <text x="634" y="70" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="14" letter-spacing="2" fill="#1F4D3A">TL AT 5 kHz</text>
+      <text x="632" y="138" font-family="Newsreader, Georgia, serif" font-size="58" fill="#16150F">49.1<tspan font-size="26" fill="#3A372E"> dB</tspan></text>
+      <text x="634" y="176" font-size="16" fill="#3A372E">mass law 48.7 dB</text>
+      <text x="922" y="70" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="14" letter-spacing="2" fill="#CFE3D8">AGREEMENT</text>
+      <text x="920" y="138" font-family="Newsreader, Georgia, serif" font-size="58" fill="#F6F2EA">≤ 1 dB</text>
+      <text x="922" y="176" font-size="16" fill="#CFE3D8">vs mass law, all 5 boards</text>
+    </g>
+  </g>
+</svg>
