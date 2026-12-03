@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transmission loss between two chambers · UME 672 NVH</title>
+<meta name="description" content="UME 672 NVH project by Devansh Kaushal, Pavit Dhiman and Noor Matharu: transmission loss of a board between two chambers, simulated with a 2-D FDTD acoustic solver in MATLAB.">
+<meta name="theme-color" content="#EFEBDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1411" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EFEBDF; --ink: #16150F; --ink2: #3A372E; --muted: #6B675B;
+    --forest: #1F4D3A; --sage: #8FBFA5; --gold: #E6C98F; --red: #A02828;
+    --glass: rgba(255, 255, 255, .55); --glass-strong: rgba(255, 255, 255, .72);
+    --edge: rgba(255, 255, 255, .85); --shadow: 0 10px 30px rgba(31, 77, 58, .10);
+    --radius: 24px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0D1411; --ink: #EEF2EC; --ink2: #C9D2CB; --muted: #93A097;
+      --forest: #8FBFA5; --glass: rgba(255, 255, 255, .06); --glass-strong: rgba(255, 255, 255, .09);
+      --edge: rgba(255, 255, 255, .14); --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    }
+    .fig img { background: #fff; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  .orbs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .orbs span { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
+  .orbs .a { width: 520px; height: 520px; background: var(--sage); top: -160px; right: -120px; }
+  .orbs .b { width: 460px; height: 460px; background: var(--gold); bottom: -180px; left: -140px; }
+  .orbs .c { width: 340px; height: 340px; background: #1F4D3A; opacity: .14; top: 45%; left: 55%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  nav { position: sticky; top: 16px; z-index: 10; margin: 16px auto 0; }
+  nav .bar { display: flex; gap: 6px; align-items: center; padding: 8px 10px 8px 22px; border-radius: 999px;
+    background: var(--glass-strong); border: 1px solid var(--edge); box-shadow: var(--shadow);
+    backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); }
+  nav .brand { white-space: nowrap; font: 500 13px 'IBM Plex Mono', monospace; letter-spacing: .12em; color: var(--forest); margin-right: auto; }
+  nav a { color: var(--ink2); text-decoration: none; font-size: 15px; padding: 6px 12px; border-radius: 999px; }
+  nav a:hover { background: var(--glass); }
+  .glass { background: var(--glass); border: 1px solid var(--edge); border-radius: var(--radius); box-shadow: var(--shadow);
+    backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); }
+  header { padding: 72px 0 40px; }
+  .eyebrow { font: 500 13px 'IBM Plex Mono', monospace; letter-spacing: .16em; color: var(--forest); text-transform: uppercase; }
+  h1, h2, h3 { font-family: 'Newsreader', Georgia, serif; font-weight: 400; letter-spacing: -.01em; margin: 0; }
+  h1 { font-size: clamp(44px, 7vw, 84px); line-height: 1.02; margin: 18px 0 22px; }
+  h2 { font-size: clamp(32px, 4vw, 44px); margin-bottom: 14px; }
+  h3 { font-size: 24px; margin-bottom: 8px; }
+  .lede { font-size: 20px; color: var(--ink2); max-width: 760px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 16px; }
+  .btn.primary { background: #1F4D3A; color: #F6F2EA; box-shadow: 0 8px 24px rgba(31, 77, 58, .25); }
+  .btn.ghost { background: var(--glass-strong); color: var(--ink); border: 1px solid var(--edge); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  section { padding: 56px 0; }
+  .grid { display: grid; gap: 20px; }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 860px) { .g4, .g3 { grid-template-columns: repeat(2, 1fr); } .g2 { grid-template-columns: 1fr; } nav a.hide { display: none; } }
+  @media (max-width: 520px) { .g4, .g3 { grid-template-columns: 1fr; } }
+  .card { padding: 26px; }
+  .stat .k { font: 500 12px "IBM Plex Mono", monospace; letter-spacing: .14em; color: var(--forest); }
+  .stat .v { font: 400 54px/1.1 'Newsreader', Georgia, serif; margin: 10px 0 6px; }
+  .stat .v small { font-size: 22px; color: var(--ink2); }
+  .stat .s { color: var(--muted); font-size: 15px; }
+  .stat.dark { background: rgba(31, 77, 58, .92); border-color: rgba(255, 255, 255, .4); color: #F6F2EA; }
+  .stat.dark .k, .stat.dark .s { color: #CFE3D8; }
+  .card p { margin: 0; color: var(--ink2); }
+  .fig { padding: 16px; margin: 0; }
+  .fig img { width: 100%; height: auto; display: block; border-radius: 14px; }
+  .fig figcaption { font-size: 14px; color: var(--muted); padding: 12px 6px 2px; }
+  .eq { font: 400 22px/1.6 'Newsreader', Georgia, serif; text-align: center; padding: 22px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--edge); }
+  th:first-child, td:first-child { text-align: left; }
+  th { font: 500 12px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--forest); }
+  td strong { color: var(--red); font-weight: 600; }
+  @media (prefers-color-scheme: dark) { td strong { color: #F2A99A; } }
+  .person .role { font: 500 12px 'IBM Plex Mono', monospace; letter-spacing: .12em; color: var(--forest); text-transform: uppercase; }
+  .person h3 { margin: 10px 0 6px; }
+  code, pre { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; }
+  pre { margin: 0; padding: 22px; overflow-x: auto; color: var(--ink2); }
+  .dl a { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; color: var(--ink); text-decoration: none; }
+  .dl a span { color: var(--muted); font-size: 14px; }
+  .dl a:hover { background: var(--glass-strong); }
+  footer { padding: 40px 0 60px; color: var(--muted); font-size: 15px; }
+  .note { border-left: 0; padding: 22px 26px; }
+</style>
+</head>
+<body>
+<div class="orbs" aria-hidden="true"><span class="a"></span><span class="b"></span><span class="c"></span></div>
+
+<div class="wrap">
+  <nav><div class="bar">
+    <span class="brand">UME 672 · NVH</span>
+    <a href="#method" class="hide">Method</a><a href="#results">Results</a><a href="#team" class="hide">Team</a><a href="#files">Files</a>
+    <a class="btn primary" style="padding:8px 16px;font-size:14px" href="https://github.com/devanshkaushal/nvh-transmission-loss-fdtd">GitHub</a>
+  </div></nav>
+
+  <header>
+    <div class="eyebrow">Noise, Vibration and Harshness · Course project</div>
+    <h1>Transmission loss between two chambers</h1>
+    <p class="lede">We wrote a 2-D acoustic solver in MATLAB to recreate the two-room test (ASTM E90) that measures how much sound a board blocks. It shows how sound fills a room, then measures the drop in level across a 12 mm plywood board.</p>
+    <div class="btns">
+      <a class="btn primary" href="files/UME672_NVH_Project_Report.pdf">Read the report</a>
+      <a class="btn ghost" href="files/UME672_NVH_TL_Presentation.pdf">Slides</a>
+      <a class="btn ghost" href="https://github.com/devanshkaushal/nvh-transmission-loss-fdtd/tree/main/matlab">MATLAB code</a>
+    </div>
+  </header>
+
+  <div class="grid g4">
+    <div class="glass card stat"><div class="k">TL AT 1 kHz</div><div class="v">35.6<small> dB</small></div><div class="s">mass law 34.7 dB</div></div>
+    <div class="glass card stat"><div class="k">TL AT 2 kHz</div><div class="v">41.2<small> dB</small></div><div class="s">mass law 40.7 dB</div></div>
+    <div class="glass card stat"><div class="k">TL AT 5 kHz</div><div class="v">49.1<small> dB</small></div><div class="s">mass law 48.7 dB</div></div>
+    <div class="glass card stat dark"><div class="k">AGREEMENT</div><div class="v">≤ 1 dB</div><div class="s">vs mass law, all 5 boards</div></div>
+  </div>
+
+  <section id="method">
+    <h2>Method</h2>
+    <p class="lede">The solver steps sound pressure and air velocity forward in time on a staggered grid (finite-difference time-domain, FDTD).</p>
+    <div class="glass eq" style="margin:24px 0">∂p/∂t = −ρc² ∇·<b>u</b> &nbsp;&nbsp;·&nbsp;&nbsp; ∂<b>u</b>/∂t = −∇p / ρ &nbsp;&nbsp;⇒&nbsp;&nbsp; ∂²p/∂t² = c² ∇²p</div>
+    <div class="grid g3">
+      <div class="glass card"><h3>Reflecting walls</h3><p>Air velocity into the wall is held at zero (u·n = 0), so every wave bounces back.</p></div>
+      <div class="glass card"><h3>Absorbing walls</h3><p>A perfectly matched layer, 25–30 cells thick, soaks up outgoing waves so each room acts like an anechoic chamber.</p></div>
+      <div class="glass card"><h3>The board</h3><p>A limp mass pushed by the pressure on each side: (ρΔx + m″) du/dt = −Δp. For plywood, m″ = 7.2 kg/m².</p></div>
+    </div>
+    <figure class="glass fig" style="margin-top:20px">
+      <img src="assets/figures/c2_domain.png" alt="Case 2 domain with receiving room, partition with board, source room with two sources and two microphone arrays" loading="lazy">
+      <figcaption>Case 2 domain: 2.0 × 1.6 m rooms, a 0.5 m board in the partition, two sources and 42 microphones per room. Grid 5 mm, time step 7.2 µs.</figcaption>
+    </figure>
+  </section>
+
+  <section id="results">
+    <h2>Case 1 · one chamber</h2>
+    <p class="lede">With absorbing walls the 1 kHz wave leaves cleanly. With rigid walls, reflections build a standing-wave field that is about 8 dB louder (105.1 → 113.5 dB) and varies by 13 dB from place to place.</p>
+    <div class="grid g2" style="margin-top:24px">
+      <figure class="glass fig"><img src="assets/figures/c1_snaps_absorbing.png" alt="Case 1 pressure field with absorbing walls" loading="lazy"><figcaption>Absorbing walls, t = 1 to 30 ms</figcaption></figure>
+      <figure class="glass fig"><img src="assets/figures/c1_snaps_reflecting.png" alt="Case 1 pressure field with reflecting walls" loading="lazy"><figcaption>Reflecting walls, same instants</figcaption></figure>
+    </div>
+    <figure class="glass fig" style="margin-top:20px"><img src="assets/figures/c1_splmap.png" alt="Case 1 steady-state SPL maps" loading="lazy"><figcaption>Steady-state SPL: smooth decay in the free field, nodes and antinodes in the closed room.</figcaption></figure>
+  </section>
+
+  <section>
+    <h2>Case 2 · sound through a board</h2>
+    <p class="lede">The waves reach the board after about 5 ms. Only a faint copy, about 40 dB weaker, gets into the receiving room.</p>
+    <figure class="glass fig" style="margin-top:24px"><img src="assets/figures/slide_snaps_1000.png" alt="Case 2 sound field at 5, 8, 12 and 20 ms at 1 kHz" loading="lazy"><figcaption>Sound level |p| in dB at 1 kHz. The white line is the board.</figcaption></figure>
+    <div class="grid g2" style="margin-top:20px">
+      <figure class="glass fig"><img src="assets/figures/c2_TL_freq.png" alt="Frequency vs TL for 12 mm plywood" loading="lazy"><figcaption>TL rises about 6 dB per octave, as the mass law predicts.</figcaption></figure>
+      <div class="glass card">
+        <table>
+          <thead><tr><th>f (Hz)</th><th>L₁ (dB)</th><th>L₂ (dB)</th><th>TL (dB)</th><th>τ</th></tr></thead>
+          <tbody>
+            <tr><td>1000</td><td>101.7</td><td>59.2</td><td><strong>35.6</strong></td><td>2.7×10⁻⁴</td></tr>
+            <tr><td>2000</td><td>105.3</td><td>54.3</td><td><strong>41.2</strong></td><td>7.6×10⁻⁵</td></tr>
+            <tr><td>5000</td><td>109.5</td><td>51.2</td><td><strong>49.1</strong></td><td>1.2×10⁻⁵</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:18px;font-size:15px">L₁ and L₂ are averaged over 42 microphones per room. TL = NR(board) − NR(open opening), so effects of the room itself cancel out.</p>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:20px">
+      <figure class="glass fig"><img src="assets/figures/c2_TL_materials.png" alt="TL of five candidate board materials" loading="lazy"><figcaption>Heavier boards block more: MDF 18 mm best, aluminium 2 mm weakest.</figcaption></figure>
+      <div class="glass card note">
+        <h3>What the model leaves out</h3>
+        <p>Real 12 mm plywood has a coincidence dip near 1.4 kHz, where bending waves in the board line up with the sound. A limp-mass board can't show it. A bending-plate model is the next step, together with 3-D rooms and the full reverberant E90 procedure.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <h2>Team</h2>
+    <div class="grid g4" style="margin-top:20px">
+      <div class="glass card person"><div class="role">Project Lead</div><h3>Devansh Kaushal</h3><p>Solver, PML and board model, code integration</p></div>
+      <div class="glass card person"><div class="role">Project Coordinator</div><h3>Pavit Dhiman</h3><p>Case 2 set-up, TL post-processing, report</p></div>
+      <div class="glass card person"><div class="role">Team Member</div><h3>Noor Matharu</h3><p>Case 1, mass-law validation, materials</p></div>
+      <div class="glass card person stat dark"><div class="role" style="color:#CFE3D8">Faculty guide</div><h3>Dr. Ashish Purohit</h3><p style="color:#CFE3D8">UME 672 Noise, Vibration and Harshness</p></div>
+    </div>
+  </section>
+
+  <section id="files">
+    <h2>Files</h2>
+    <div class="glass dl" style="margin-top:20px;overflow:hidden">
+      <a href="files/UME672_NVH_Project_Report.pdf">Project report <span>PDF · 17 pages</span></a>
+      <a href="files/UME672_NVH_TL_Presentation.pdf">Presentation <span>PDF · 15 slides</span></a>
+      <a href="files/UME672_NVH_TL_Presentation.pptx">Presentation <span>PowerPoint</span></a>
+      <a href="files/UME672_Viva_Questions.pdf">Viva questions with answers <span>PDF · 43 questions</span></a>
+      <a href="https://github.com/devanshkaushal/nvh-transmission-loss-fdtd/tree/main/matlab">MATLAB source <span>GitHub</span></a>
+    </div>
+    <div class="glass" style="margin-top:20px"><pre>cd matlab
+main_NVH_project   % 4 = live animation · 1 = Case 1 · 2 = TL at 1, 2, 5 kHz</pre></div>
+  </section>
+
+  <footer>Devansh Kaushal · Pavit Dhiman · Noor Matharu — UME 672, under Dr. Ashish Purohit. MIT licensed.</footer>
+</div>
+</body>
+</html>
