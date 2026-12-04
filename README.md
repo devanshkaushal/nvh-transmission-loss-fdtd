@@ -13,6 +13,7 @@ This is our course project for **UME 672 Noise, Vibration and Harshness**. It si
 | **Devansh Kaushal** | Project Lead |
 | **Pavit Dhiman** | Project Coordinator |
 | **Noor Matharu** | Team Member |
+| **Abhijit Singh** | Team Member |
 | **Dr. Ashish Purohit** | Faculty guide |
 
 ## The problem
@@ -107,4 +108,4 @@ MIT. See [LICENSE](LICENSE).
 
 ---
 
-Made by **Devansh Kaushal**, **Pavit Dhiman** and **Noor Matharu** for UME 672, under **Dr. Ashish Purohit**.
+Made by **Devansh Kaushal**, **Pavit Dhiman**, **Abhijit Singh**  and **Noor Matharu** for UME 672, under **Dr. Ashish Purohit**.
