@@ -55,7 +55,7 @@ figure('Name','Case 1 SPL maps','Color','w','Position',[100 100 1000 420]);
 for k = 1:2
     r = R1{k}; np_ = r.npml; core = np_+1 : size(r.pmap,1)-np_;
     subplot(1,2,k); imagesc((core-np_)*dx,(core-np_)*dx, r.pmap(core,core).'); axis image xy;
-    colorbar; caxis([60 110]); title(['Steady-state SPL (dB) - ' bcs{k}]); xlabel('x (m)'); ylabel('y (m)');
+    colorbar; caxis([70 125]); title(['Steady-state SPL (dB) - ' bcs{k}]); xlabel('x (m)'); ylabel('y (m)');
 end
 if exist('parula','file') || exist('parula','builtin'), colormap(parula); else, colormap(jet); end
 
