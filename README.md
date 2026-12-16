@@ -8,12 +8,13 @@ This is our course project for **UME 672 Noise, Vibration and Harshness**. It si
 
 ## Team
 
-| | Role |
+| | Roll No. |
 |---|---|
-| **Devansh Kaushal** | Project Lead |
-| **Noor Matharu** | Project Coordinator |
-| **Abhijeet Singh** | Team Member |
-| **Dr. Ashish Purohit** | Faculty guide |
+| **Devansh Kaushal** | 102309050 |
+| **Noor Matharu** | 102489003 |
+| **Abhijeet Singh** | 102309066 |
+
+Faculty guide: **Dr. Ashish Purohit**
 
 ## The problem
 
