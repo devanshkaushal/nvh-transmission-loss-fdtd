@@ -3,9 +3,9 @@
 %  Measurement of Transmission Loss by demonstrating acoustic
 %  propagation between two chambers  (2-D FDTD, MATLAB)
 %  ----------------------------------------------------------------------
-%  Team   : Devansh Kaushal  (Project Lead)
-%           Noor Matharu     (Project Coordinator)
-%           Abhijeet Singh   (Team Member)
+%  Team   : Devansh Kaushal  (Roll No. 102309050)
+%           Noor Matharu     (Roll No. 102489003)
+%           Abhijeet Singh   (Roll No. 102309066)
 %  Faculty: Dr. Ashish Purohit
 %  ----------------------------------------------------------------------
 %  Files
@@ -19,7 +19,7 @@
 %  ======================================================================
 clc; close all; clear;
 fprintf('UME 672 NVH Project - Transmission loss between two chambers\n');
-fprintf('Team: Devansh Kaushal (Lead) | Noor Matharu (Coordinator) | Abhijeet Singh\n');
+fprintf('Team: Devansh Kaushal (102309050) | Noor Matharu (102489003) | Abhijeet Singh (102309066)\n');
 fprintf('Faculty: Dr. Ashish Purohit\n\n');
 
 M = board_materials();

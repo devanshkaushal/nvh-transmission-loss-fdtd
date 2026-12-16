@@ -1,6 +1,6 @@
 function M = board_materials()
 %BOARD_MATERIALS  Candidate board (test specimen) materials and their properties.
-%   UME 672 NVH Project | Team: Devansh Kaushal, Noor Matharu, Abhijeet Singh
+%   UME 672 NVH Project | Team: Devansh Kaushal (102309050), Noor Matharu (102489003), Abhijeet Singh (102309066)
 %   Columns: name, thickness h (m), density rho_s (kg/m^3), Young's modulus E (Pa),
 %            Poisson ratio nu, loss factor eta
 %   Surface density m'' = rho_s*h ; bending stiffness D = E h^3 / (12(1-nu^2))

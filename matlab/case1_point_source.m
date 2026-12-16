@@ -1,6 +1,6 @@
 %% CASE 1 - Point source in a closed 2-D chamber: absorbing vs reflecting walls
-%   UME 672 NVH Project | Team: Devansh Kaushal (Lead), Noor Matharu (Coordinator),
-%   Abhijeet Singh | Faculty: Dr. Ashish Purohit
+%   UME 672 NVH Project | Team: Devansh Kaushal (102309050), Noor Matharu (102489003),
+%   Abhijeet Singh (102309066) | Faculty: Dr. Ashish Purohit
 %
 %   Chamber 2 m x 2 m, source 1 kHz at (0.8, 0.9) m, microphone at (1.4, 1.3) m.
 %   (1) Absorbing BCs  -> 30-cell PML all round (anechoic chamber)
