@@ -4,8 +4,8 @@
 %  propagation between two chambers  (2-D FDTD, MATLAB)
 %  ----------------------------------------------------------------------
 %  Team   : Devansh Kaushal  (Project Lead)
-%           Pavit Dhiman     (Project Coordinator)
-%           Noor Matharu
+%           Noor Matharu     (Project Coordinator)
+%           Abhijeet Singh   (Team Member)
 %  Faculty: Dr. Ashish Purohit
 %  ----------------------------------------------------------------------
 %  Files
@@ -19,7 +19,7 @@
 %  ======================================================================
 clc; close all; clear;
 fprintf('UME 672 NVH Project - Transmission loss between two chambers\n');
-fprintf('Team: Devansh Kaushal (Lead) | Pavit Dhiman (Coordinator) | Noor Matharu\n');
+fprintf('Team: Devansh Kaushal (Lead) | Noor Matharu (Coordinator) | Abhijeet Singh\n');
 fprintf('Faculty: Dr. Ashish Purohit\n\n');
 
 M = board_materials();

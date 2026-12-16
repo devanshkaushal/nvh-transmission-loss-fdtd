@@ -4,8 +4,8 @@ function out = nvh_fdtd2d(cfg)
 %   UME 672 Noise, Vibration and Harshness - Course Project
 %   "Measurement of transmission loss by demonstrating acoustic propagation
 %    between two chambers"
-%   Team : Devansh Kaushal (Project Lead), Pavit Dhiman (Project Coordinator),
-%          Noor Matharu
+%   Team : Devansh Kaushal (Project Lead), Noor Matharu (Project Coordinator),
+%          Abhijeet Singh
 %   Faculty: Dr. Ashish Purohit
 %
 %   Governing equations (linearised Euler, lossless air):

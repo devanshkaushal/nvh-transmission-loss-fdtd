@@ -1,6 +1,6 @@
 %% CASE 2 - Transmission loss of a board between two chambers (ASTM E90-type set-up, 2-D)
-%   UME 672 NVH Project | Team: Devansh Kaushal (Lead), Pavit Dhiman (Coordinator),
-%   Noor Matharu | Faculty: Dr. Ashish Purohit
+%   UME 672 NVH Project | Team: Devansh Kaushal (Lead), Noor Matharu (Coordinator),
+%   Abhijeet Singh | Faculty: Dr. Ashish Purohit
 %
 %   Geometry (m):  Receiving room [0,2] | partition 0.10 thick [2,2.1] | Source room [2.1,4.1]
 %                  Height 1.6 ; board (test specimen) in a 0.5 m opening, y = 0.55...1.05
